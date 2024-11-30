@@ -61,9 +61,15 @@ public class NFA2DFA {
         readNFA(args[0]);
             // output NFA values + test_strings
             // test_for_readNFA();
+
+        // TESTING VARIABLES
+        setTestDFAVar();
+
+        // TESTING VARIABLES
+
         
         // Student B - convert NFA loaded by readNFA to DFA
-        convertNFAtoDFA();
+        // convertNFAtoDFA();
 
         // Student C - Minimize DFA from Student B
         minimizeDFA();
@@ -77,60 +83,67 @@ public class NFA2DFA {
     // ************************* Methods ************************
     // **********************************************************
 
+    // testing methods
+    private static void setTestDFAVar(){
+                // DFA Variables - uses X.dfa
+        dfa_StateCount = 6;
+        // dfa_Sigma = new Character[4];
+        dfa_Sigma = new Character[]{'a', 'b', 'c', 'd'};
+        dfa_TransitionTable = new ArrayList<>();
+        int [] trans0 = {1, 2, 0, 3};
+        int [] trans1 = {4, 3, 4, 4};
+        int [] trans2 = {1, 5, 2, 3};
+        int [] trans3 = {5, 3, 2, 5};
+        int [] trans4 = {4, 3, 4, 4};
+        int [] trans5 = {5, 5, 2, 5};
+        dfa_TransitionTable.add(trans0);
+        dfa_TransitionTable.add(trans1);
+        dfa_TransitionTable.add(trans2);
+        dfa_TransitionTable.add(trans3);
+        dfa_TransitionTable.add(trans4);
+        dfa_TransitionTable.add(trans5);
+        dfa_InitialState = 0;
+        dfa_AcceptingStates = new int[]{0, 2, 3, 5};
+
+//        String [] pDFA_StringEvaluations = {
+//                "",
+//                "aabacadbdcacbacadbacaabacdcbbcadbcadbacabacabacdacabca",
+//                "bacabacacbcadbdcadbcabcadbacacbacadbdcadbacbca",
+//                "caabacaabcacbacadbacacbdcdcacbcabacaabacacbacabacacbd",
+//                "ccccccccccacbacddcacbcaa",
+//                "aabcbcabacabdcbccadbdcabacaabcabdcddcaabdcabdcaddbacaabacacbdcacbacaabcadbcadbacadbcacbcacbcadbacadbcaabcabacabdcddcab",
+//                "ccccccccccccbadbacabcacbcacbacadbcadbdcaabbdcabdcadbacacbacacbcdcadbcabdacabcabdcadabacaabdcadbacddcddcacbacabaacaabacadbcaabcabcbcadb",
+//                "adbacabacaabacadbacacbcabacaabacaabacadbacac",
+//                "ccadbcaabcaabacaabcadbacacadbcacbacacbcadbcaabcddcabcacbacaabacdacaabcadabcaabcdacac",
+//                "cccccccccccccccccccccccccc",
+//                "cbadabcdcaabacacbcacbdcdcadbcacbdcacbacadbacaabcadbcaabacdcaacbacacbacbcdacabdcdcadbcddcaabcabaca",
+//                "ccccdcacbdcacbdcabdcdcdcddcacbacaabacadbcaabcacbdcabacadbdcdacacbacabacaabcadbacabdcadbcacbdcacbacadbcabcabacbcabcabcabdcb",
+//                "aabddcdcaabacddcacbdccabcabcdcadbcaabcaccbcaa",
+//                "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+//                "ccadcbcadbacaabacacbbacabacadbddcdacbcabcaabacacbcadbacabdcddcda",
+//                "cccccccadbacacbcdacabacabacaabdacddcacbacadbacdacadbacadbdcaabcaabacabacabcaadbacaabacadabacadbdcaabaca",
+//                "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+//                "ccacbcacbacadbcadbcaabdcadbcabcadbacabdcacbdbcacbacabacacb",
+//                "cccbadbcacbacaabcaabdcadbcaabcabacaabacadbdcabdcacbcacbcabdcddcacbbdcdacadbacadbdcacbacadbdcaddbcacbcacbcaabacacb",
+//                "aabdcabacaabacaabcacbdcabacaabacaabacadbcacbdcdcaccbacacbdcaabcacbdcaabcadbcadbacabcbcaabacbcbcaabacacbacabacaabcaabdcaabacbcadbdcacd",
+//                "acbdcaabacaddbdcdacadbcaabacaabacabcadbcaabcaabcaabcacbcacbdcadbaacabcabcacbabdbcddcacbacabcabcaabcaabdcaabcaabcacbacacbacadbdca",
+//                "abaacaabcadcbbcaabacadbdcaabdcaabdcdacdcadbacdacacbdcdac",
+//                "ccccccaccbbcadbadcddcacbdcaccb",
+//                "cabcadbdcadbbacaddbdcaabdcaabacaabacadbaccabcdcadbcacbdcabdcacbacabdcdacacbdbcacbacacdbacadbcadabacacbcadbacad",
+//                "ccccbaabacadbacadbacacbacaabddcadabacaacbcaabacadbacaaabacaabcabacddcabacddcacbacaabacabacaabacacbacacbdcacbcaabacabdcbbcaabaca",
+//                "acbcadbacacbdcddcaabacadbacadbdcabcadbdcabacabdcaadbdcadbcaabcaabdcadbacbcadbcadcbcabcadbcaabacabdbcabacacbcabacadbcadbdcaabcadbacacbac",
+//                "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+//                "cadadbcadbcaabacaabcabacaabacabdcababcacbcaabdcbcacbcabcacabacadbcac",
+//                "cbacbdcabacdacacbacdacadbacadbaca",
+//                "caabcacbacaacdbcacddbdcdac"
+//        };
+
+    }
+
 
     // ************************ Student A ************************
 
     private static void parse_and_output_results(String [] args){
-//        // DFA Variables - uses X.dfa
-//        int pDFA_StateCount = 6;
-//        Character [] pDFA_Sigma = {'a','b','c','d'};
-//        List<int[]> pDFA_TransitionTable = new ArrayList<>();
-//        int [] trans0 = {1, 2, 0, 3};
-//        int [] trans1 = {4, 3, 4, 4};
-//        int [] trans2 = {1, 5, 2, 3};
-//        int [] trans3 = {5, 3, 2, 5};
-//        int [] trans4 = {4, 3, 4, 4};
-//        int [] trans5 = {5, 5, 2, 5};
-//        pDFA_TransitionTable.add(trans0);
-//        pDFA_TransitionTable.add(trans1);
-//        pDFA_TransitionTable.add(trans2);
-//        pDFA_TransitionTable.add(trans3);
-//        pDFA_TransitionTable.add(trans4);
-//        pDFA_TransitionTable.add(trans5);
-//        int pDFA_InitialState = 0;
-//        int [] pDFA_AcceptingStates = {0, 2, 3, 5};
-////        String [] pDFA_StringEvaluations = {
-////                "",
-////                "aabacadbdcacbacadbacaabacdcbbcadbcadbacabacabacdacabca",
-////                "bacabacacbcadbdcadbcabcadbacacbacadbdcadbacbca",
-////                "caabacaabcacbacadbacacbdcdcacbcabacaabacacbacabacacbd",
-////                "ccccccccccacbacddcacbcaa",
-////                "aabcbcabacabdcbccadbdcabacaabcabdcddcaabdcabdcaddbacaabacacbdcacbacaabcadbcadbacadbcacbcacbcadbacadbcaabcabacabdcddcab",
-////                "ccccccccccccbadbacabcacbcacbacadbcadbdcaabbdcabdcadbacacbacacbcdcadbcabdacabcabdcadabacaabdcadbacddcddcacbacabaacaabacadbcaabcabcbcadb",
-////                "adbacabacaabacadbacacbcabacaabacaabacadbacac",
-////                "ccadbcaabcaabacaabcadbacacadbcacbacacbcadbcaabcddcabcacbacaabacdacaabcadabcaabcdacac",
-////                "cccccccccccccccccccccccccc",
-////                "cbadabcdcaabacacbcacbdcdcadbcacbdcacbacadbacaabcadbcaabacdcaacbacacbacbcdacabdcdcadbcddcaabcabaca",
-////                "ccccdcacbdcacbdcabdcdcdcddcacbacaabacadbcaabcacbdcabacadbdcdacacbacabacaabcadbacabdcadbcacbdcacbacadbcabcabacbcabcabcabdcb",
-////                "aabddcdcaabacddcacbdccabcabcdcadbcaabcaccbcaa",
-////                "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-////                "ccadcbcadbacaabacacbbacabacadbddcdacbcabcaabacacbcadbacabdcddcda",
-////                "cccccccadbacacbcdacabacabacaabdacddcacbacadbacdacadbacadbdcaabcaabacabacabcaadbacaabacadabacadbdcaabaca",
-////                "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-////                "ccacbcacbacadbcadbcaabdcadbcabcadbacabdcacbdbcacbacabacacb",
-////                "cccbadbcacbacaabcaabdcadbcaabcabacaabacadbdcabdcacbcacbcabdcddcacbbdcdacadbacadbdcacbacadbdcaddbcacbcacbcaabacacb",
-////                "aabdcabacaabacaabcacbdcabacaabacaabacadbcacbdcdcaccbacacbdcaabcacbdcaabcadbcadbacabcbcaabacbcbcaabacacbacabacaabcaabdcaabacbcadbdcacd",
-////                "acbdcaabacaddbdcdacadbcaabacaabacabcadbcaabcaabcaabcacbcacbdcadbaacabcabcacbabdbcddcacbacabcabcaabcaabdcaabcaabcacbacacbacadbdca",
-////                "abaacaabcadcbbcaabacadbdcaabdcaabdcdacdcadbacdacacbdcdac",
-////                "ccccccaccbbcadbadcddcacbdcaccb",
-////                "cabcadbdcadbbacaddbdcaabdcaabacaabacadbaccabcdcadbcacbdcabdcacbacabdcdacacbdbcacbacacdbacadbcadabacacbcadbacad",
-////                "ccccbaabacadbacadbacacbacaabddcadabacaacbcaabacadbacaaabacaabcabacddcabacddcacbacaabacabacaabacacbacacbdcacbcaabacabdcbbcaabaca",
-////                "acbcadbacacbdcddcaabacadbacadbdcabcadbdcabacabdcaadbdcadbcaabcaabdcadbacbcadbcadcbcabcadbcaabacabdbcabacacbcabacadbcadbdcaabcadbacacbac",
-////                "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-////                "cadadbcadbcaabacaabcabacaabacabdcababcacbcaabdcbcacbcabcacabacadbcac",
-////                "cbacbdcabacdacacbacdacadbacadbaca",
-////                "caabcacbacaacdbcacddbdcdac"
-////        };
 
         // parse test DFA - outputs X.dfa
         // parseDFA(args[0], pDFA_StateCount, pDFA_Sigma, pDFA_TransitionTable, pDFA_InitialState, pDFA_AcceptingStates);
@@ -147,6 +160,19 @@ public class NFA2DFA {
         // **********************************************************
         // ****************** output minimized_DFA ******************
         System.out.println("Minimized DFA from " + args[0].substring(0, args[0].length() - 4) + ".dfa\n");
+
+//        System.out.println("mdfa_StateCount: " + mdfa_StateCount);
+//        System.out.println("mdfa_Sigma: ");
+//        for(int i = 0; i< mdfa_Sigma.length;i++){
+//            System.out.print(mdfa_Sigma[i] + " ");
+//        }
+//        System.out.println();
+//        System.out.println("mdfa_InitialState: "  + mdfa_InitialState);
+//        System.out.println("mdfa_AcceptingStates: ");
+//        for(int i = 0; i< mdfa_AcceptingStates.length;i++){
+//            System.out.print(mdfa_AcceptingStates[i] + " ");
+//        }
+
         printDFA(mdfa_StateCount, mdfa_Sigma, mdfa_TransitionTable, mdfa_InitialState, mdfa_AcceptingStates);
 
         // parse minimized DFA and output results
@@ -236,7 +262,7 @@ public class NFA2DFA {
     }
 
     // ************************ Student C ************************
-// Minimize DFA
+    // Minimize DFA
     // use "minimized" global vars
     private static void minimizeDFA(){
 
