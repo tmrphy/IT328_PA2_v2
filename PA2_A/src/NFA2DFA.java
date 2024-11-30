@@ -60,7 +60,7 @@ public class NFA2DFA {
         // Student A - Load NFA from input_file
         readNFA(args[0]);
             // output NFA values + test_strings
-            test_for_readNFA();
+            // test_for_readNFA();
         
         // Student B - convert NFA loaded by readNFA to DFA
         convertNFAtoDFA();
