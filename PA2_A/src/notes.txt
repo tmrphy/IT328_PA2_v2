@@ -1,0 +1,22 @@
+0: {1} {2} {} {} {0,1}
+
+    { detected
+
+
+        , detected
+            add char to list
+            create new string
+
+
+        } detected
+            if no characters
+                add empty list
+            if some characters
+                add list with data
+
+Yes No No Yes No Yes Yes No No Yes No Yes No Yes Yes
+No Yes Yes Yes No No Yes Yes No No Yes Yes No No Yes
+Yes No No Yes No Yes Yes No No Yes No Yes No Yes Yes
+No Yes Yes Yes No No Yes Yes No No Yes Yes No No Yes
+
+asdfasdf
